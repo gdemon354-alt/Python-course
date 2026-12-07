@@ -1,0 +1,8 @@
+a = int(input("Please enter a number:"))
+if (a>14):
+    print("is greater than 14")
+    print("I'm in if block")
+else:
+    print("is smaller than 14")
+    print("I am in else block")
+print("I am in neither if nor else block")    
