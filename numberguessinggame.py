@@ -1,17 +1,53 @@
-number = int(input("Enter a number: "))
-secret = 35
 
-i = 0
-while i < 5:
-    if number == 35:
-        print("You win")
-    elif 0<= number:
-            print("Ice cold")
-    elif 24<= number:
-            print("Cold")
-    elif 39<=number:
-            print("warm")
-    elif 50<=number:
-          print("hot")
+secret = 27
+max_attempts = 5
+count = 0
+guess = 0
+
+print("=" * 27)
+print(" 🎮 NUMBER GUESSING GAME")
+print("=" * 27)
+print("I have a secret number between 1 and 50.")
+print("You have 5 attempts to guess it.")
+print("After each wrong guess I will give you a hint.")
+print()
+
+
+while count < max_attempts and guess != secret:
+
+    guess = int(input("Your guess: "))
+    count += 1
+
+    if guess == secret:
+        print("Congratulations! You win!")
+
     else:
-          print("You lose")
+        
+        if guess > secret:
+            diff = guess - secret
+        else:
+            diff = secret - guess
+
+        if diff >= 20:
+            print("Ice cold")
+        elif diff >= 10:
+            print("Cold")
+        elif diff >= 5:
+            print("Warm")
+        else:
+            print("Hot")
+
+       
+        remaining = max_attempts - count
+
+        if remaining > 0:
+            for i in range(remaining):
+                print("❤️", end=" ")
+            print()
+
+
+if guess != secret:
+    print("Game over!")
+    print("The secret number was:", secret)
+else:
+    print("You are too good")
